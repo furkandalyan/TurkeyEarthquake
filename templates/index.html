@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero p-5 mb-4">
+    <div class="container py-4">
+        <h1 class="display-5 fw-bold mb-3">Türkiye Deprem Veri Analizi</h1>
+        <p class="col-lg-8 fs-5 mb-4">AFAD ve CSV verileriyle tarih, büyüklük, derinlik ve konum bilgilerini işleyip interaktif grafikler ve harita ile analiz edin.</p>
+        <a class="btn btn-light btn-lg me-2" href="/analysis/">Analize Başla</a>
+        <a class="btn btn-outline-light btn-lg" href="/statistics/">İstatistikleri Gör</a>
+    </div>
+    </section>
+
+<section class="mt-4">
+    <h2 class="section-title mb-3">Özellikler</h2>
+    <div class="row g-3">
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Tarih Filtresi</h5>
+                    <p class="card-text">Başlangıç ve bitiş tarihine göre veri süzme.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Grafikler</h5>
+                    <p class="card-text">Yıllara göre sayı, büyüklük ve derinlik dağılımları.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Harita</h5>
+                    <p class="card-text">Türkiye haritasında nokta ve ısı haritası gösterimi.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Özetler</h5>
+                    <p class="card-text">Son saat/gün/hafta için hızlı istatistikler.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+{% endblock %}

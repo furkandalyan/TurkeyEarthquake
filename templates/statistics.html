@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h3">İstatistikler</h1>
+<form method="get" class="mb-3">
+	<div class="btn-group" role="group">
+		<a class="btn btn-outline-primary {% if active_window == '1h' %}active{% endif %}" href="?window=1h">Son 1 Saat</a>
+		<a class="btn btn-outline-primary {% if active_window == '1d' %}active{% endif %}" href="?window=1d">Son 1 Gün</a>
+		<a class="btn btn-outline-primary {% if active_window == '1w' %}active{% endif %}" href="?window=1w">Son 1 Hafta</a>
+	</div>
+</form>
+<div class="row mb-4">
+	<div class="col-md-4">
+		<div class="card"><div class="card-body"><strong>Ortalama Büyüklük:</strong> {{ avg_mag }}</div></div>
+	</div>
+	<div class="col-md-4">
+		<div class="card"><div class="card-body"><strong>Ortalama Derinlik:</strong> {{ avg_depth }} km</div></div>
+	</div>
+</div>
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">En Çok Deprem Olan İlk 10 İl</div>
+            <div class="card-body">
+                <ol class="mb-0">
+                    {% for city, count in top_cities %}
+                    <li>{{ city }} — {{ count }}</li>
+                    {% empty %}
+                    <li class="text-muted">Veri yok</li>
+                    {% endfor %}
+                </ol>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">En Büyük 10 Deprem</div>
+            <div class="card-body">
+                <ol class="mb-0">
+                    {% for item in top_quakes %}
+                    <li>{{ item.date }} — M{{ item.magnitude }} — {{ item.place }}</li>
+                    {% empty %}
+                    <li class="text-muted">Veri yok</li>
+                    {% endfor %}
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

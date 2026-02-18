@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Tahmin</h1>
+<p>(Opsiyonel) Prophet ile gelecek ay tahmini deprem sayısı.</p>
+<div>
+	{{ forecast_chart|safe }}
+</div>
+{% endblock %} 

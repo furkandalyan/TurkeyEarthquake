@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h1 class="h3 m-0">Deprem Analizi</h1>
+    <a href="/analysis/" class="btn btn-outline-secondary btn-sm">Filtreyi Temizle</a>
+</div>
+<form method="get" class="row g-3 mb-4">
+	<div class="col-md-3">
+		<label class="form-label">Başlangıç Tarihi</label>
+		<input type="date" name="start" class="form-control" value="{{ start|default:'' }}">
+	</div>
+	<div class="col-md-3">
+		<label class="form-label">Bitiş Tarihi</label>
+		<input type="date" name="end" class="form-control" value="{{ end|default:'' }}">
+	</div>
+	<div class="col-md-3 d-flex align-items-end">
+		<button class="btn btn-primary" type="submit">Filtrele</button>
+	</div>
+</form>
+
+<div class="row mb-4">
+	<div class="col-lg-6">
+		<div class="card">
+			<div class="card-header">AFAD API'den Çek</div>
+            <div class="card-body">
+                <p class="text-muted mb-3">Belirttiğiniz zaman aralığı için AFAD verilerini indirip CSV olarak kaydeder.</p>
+                <form method="post" action="{% url 'fetch_afad' %}" class="row g-2">
+					{% csrf_token %}
+					<div class="col-6">
+						<input type="datetime-local" name="afad_start" class="form-control" placeholder="Başlangıç" required>
+					</div>
+					<div class="col-6">
+						<input type="datetime-local" name="afad_end" class="form-control" placeholder="Bitiş" required>
+					</div>
+					<div class="col-3">
+						<input type="number" step="0.1" min="0" name="afad_minmag" class="form-control" placeholder="Min M">
+					</div>
+					<div class="col-3">
+						<input type="number" step="1" min="1" name="afad_limit" class="form-control" placeholder="limit">
+					</div>
+					<div class="col-3">
+						<select name="afad_orderby" class="form-select">
+							<option value="">orderby</option>
+							<option value="timeasc">timeasc</option>
+							<option value="timedesc">timedesc</option>
+						</select>
+					</div>
+					<div class="col-3 d-grid">
+						<button class="btn btn-warning" type="submit">AFAD Fetch</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="row">
+	<div class="col-lg-6 mb-4">
+		<div class="card">
+			<div class="card-header">Yıllara Göre Deprem Sayısı</div>
+			<div class="card-body">
+				{{ chart_years|safe }}
+			</div>
+		</div>
+	</div>
+	<div class="col-lg-6 mb-4">
+		<div class="card">
+			<div class="card-header">Büyüklük Dağılımı</div>
+			<div class="card-body">
+				{{ chart_magnitude|safe }}
+			</div>
+		</div>
+	</div>
+	<div class="col-lg-6 mb-4">
+		<div class="card">
+			<div class="card-header">Derinlik Histogramı</div>
+			<div class="card-body">
+				{{ chart_depth|safe }}
+			</div>
+		</div>
+	</div>
+	<div class="col-lg-6 mb-4">
+		<div class="card">
+			<div class="card-header">Türkiye Haritası</div>
+			<div class="card-body">
+				{{ folium_map|safe }}
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %} 
